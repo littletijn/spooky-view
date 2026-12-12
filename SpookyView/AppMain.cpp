@@ -83,7 +83,7 @@ int AppMain::Run()
 		CreateUpdateCheckerThread();
 	}
 #endif
-#ifndef STORE
+#if !defined(STORE) && defined(_M_IX86)
 	if (settingsManager->GetSkipWow64Check() != 1)
 	{
 		mainWindow->CheckIsRunningOnWow64();
