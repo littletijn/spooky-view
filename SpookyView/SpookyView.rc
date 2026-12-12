@@ -234,6 +234,17 @@ BEGIN
     DEFPUSHBUTTON   "Close",IDCLOSE,150,234,50,14
 END
 
+IDD_WOW64_WARNING DIALOGEX 0, 0, 249, 58
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Incorrect version"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "Close", IDCLOSE, 192, 37, 50, 14
+    LTEXT           "A incorrect version of this app is detected. Use the 64 bits version that correspond with the processor type of this computer for the best performance.", IDC_STATIC, 7, 7, 235, 30
+    CONTROL         "Do not show this window again", IDC_SKIP_WOW64_CHECK,
+                    "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 7, 41, 111, 10
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -321,6 +332,14 @@ BEGIN
         RIGHTMARGIN, 200
         TOPMARGIN, 7
         BOTTOMMARGIN, 248
+    END
+
+    IDD_WOW64_WARNING, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 242
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 51
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -530,6 +549,17 @@ BEGIN
     DEFPUSHBUTTON   "Sluiten",IDCLOSE,150,234,50,14
 END
 
+IDD_WOW64_WARNING DIALOGEX 0, 0, 249, 58
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Incorrecte versie"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "Sluiten",IDCLOSE,192,37,50,14
+    LTEXT           "Een incorrecte versie van deze app is gedetecteerd. Gebruik de 64 bits versie die overeenkomt met het type processor van deze computer voor de beste prestaties.",IDC_STATIC,7,7,235,30
+    CONTROL         "Toon dit venster niet opnieuw",IDC_SKIP_WOW64_CHECK,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,41,111,10
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -617,6 +647,14 @@ BEGIN
         RIGHTMARGIN, 200
         TOPMARGIN, 7
         BOTTOMMARGIN, 248
+    END
+
+    IDD_WOW64_WARNING, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 242
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 51
     END
 END
 #endif    // APSTUDIO_INVOKED

@@ -32,6 +32,8 @@ public:
 	virtual void SetDisableHotkeyAutosave(BOOL state) = 0;
 	virtual int GetRestoreOnPause() = 0;
 	virtual void SetRestoreOnPause(BOOL state) = 0;
+	virtual int GetSkipWow64Check() = 0;
+	virtual void SetSkipWow64Check(BOOL state) = 0;
 };
 
 #endif

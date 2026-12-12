@@ -8,7 +8,8 @@
 #define WM_UPDATE_AVAILABLE WM_USER + 1
 #define WM_MODELESS_DIALOG_DESTROYED WM_USER + 2
 
-//LoadAddress declaration
+//LoadAddress declarations
 typedef BOOL(WINAPI* PGNSI)(HANDLE);
+typedef BOOL(WINAPI* LPFN_ISWOW64PROCESS) (HANDLE, PBOOL);
 
 #endif

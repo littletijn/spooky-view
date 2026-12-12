@@ -83,6 +83,12 @@ int AppMain::Run()
 		CreateUpdateCheckerThread();
 	}
 #endif
+#ifndef STORE
+	if (settingsManager->GetSkipWow64Check() != 1)
+	{
+		mainWindow->CheckIsRunningOnWow64();
+	}
+#endif
 	// Main message loop:
 	while (GetMessage(&msg, NULL, 0, 0))
 	{
@@ -110,6 +116,7 @@ Load addresses of function that do not exist on certain version of Windows
 void AppMain::LoadFunctionAdresses()
 {
 	isImmersive = (PGNSI)GetProcAddress(GetModuleHandle(_T("user32.dll")), "IsImmersiveProcess");
+	isWow64Process = (LPFN_ISWOW64PROCESS)GetProcAddress(GetModuleHandle(_T("kernel32")), "IsWow64Process");
 }
 
 void AppMain::SendAlreadyRunningNotify()

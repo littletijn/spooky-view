@@ -29,6 +29,8 @@ public:
 	void SetDisableHotkeyAutosave(BOOL state);
 	int GetRestoreOnPause();
 	void SetRestoreOnPause(BOOL state);
+	int GetSkipWow64Check();
+	void SetSkipWow64Check(BOOL state);
 protected:
 	std::unique_ptr<CSettings> settings;
 	BOOL fullTransparentEnabled;

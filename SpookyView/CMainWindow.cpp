@@ -9,6 +9,7 @@
 #include "UpdateResponse.h"
 #include "ISettingsManager.h"
 #include "WindowsEnum.h"
+#include "CWow64WarningDialog.h"
 #ifdef UNICODE
 #include "UnicodeConversion.h"
 #endif //UNICODE
@@ -321,5 +322,22 @@ void CMainWindow::CheckIsFirstRun()
 	{
 		cIntroDialog = std::make_unique<CIntroDialog>(this->hInstance, this->hWnd);
 		cIntroDialog->InitInstance();
+	}
+}
+
+void CMainWindow::CheckIsRunningOnWow64()
+{
+	BOOL isWow64 = FALSE;
+	if (isWow64Process)
+	{
+		if (isWow64Process(GetCurrentProcess(), &isWow64))
+		{
+			// The function did return a value without error
+			if (isWow64)
+			{
+				cWow64WarningDialog = std::make_unique<CWow64WarningDialog>(this->hInstance, this->hWnd);
+				cWow64WarningDialog->InitInstance();
+			}
+		}
 	}
 }

@@ -475,6 +475,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="AppMain.h" />
+    <ClInclude Include="CWow64WarningDialog.h" />
     <ClInclude Include="CIntroDialog.h" />
     <ClInclude Include="CUpdateAvailableDialog.h" />
     <ClInclude Include="Textbox.h" />
@@ -513,6 +514,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AppMain.cpp" />
+    <ClCompile Include="CWow64WarningDialog.cpp" />
     <ClCompile Include="CIntroDialog.cpp" />
     <ClCompile Include="CUpdateAvailableDialog.cpp" />
     <ClCompile Include="Textbox.cpp" />
