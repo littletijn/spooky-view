@@ -444,8 +444,8 @@ BOOL CALLBACK WindowsEnum::EnumWindowsApply(HWND hwnd, LPARAM lParam)
 void WindowsEnum::RemoveTransparency(HWND hwnd)
 {
 	//https://docs.microsoft.com/en-us/windows/win32/winmsg/using-windows#using-layered-windows
-	SetWindowLongPtr(hwnd, GWL_EXSTYLE, (GetWindowLongPtr(hwnd, GWL_EXSTYLE) & ~WS_EX_LAYERED));
 	SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA);
+	SetWindowLongPtr(hwnd, GWL_EXSTYLE, (GetWindowLongPtr(hwnd, GWL_EXSTYLE) & ~WS_EX_LAYERED));
 	RedrawWindow(hwnd, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN);
 }
 
@@ -456,7 +456,7 @@ void WindowsEnum::DisableAlwaysOnTop(HWND hwnd)
 
 BOOL WindowsEnum::IsWindowTransparent(HWND hwnd)
 {
-	return GetWindowLongPtr(hwnd, GWL_STYLE) & WS_EX_LAYERED;
+	return GetWindowLongPtr(hwnd, GWL_EXSTYLE) & WS_EX_LAYERED;
 }
 
 BOOL WindowsEnum::IsWindowAlwaysOnTop(HWND hwnd)
