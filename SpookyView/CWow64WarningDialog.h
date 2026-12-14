@@ -10,6 +10,7 @@ public:
 	INT_PTR CALLBACK DlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 protected:
 	BOOL SetupDialog();
+	void SetupWindow(HWND hDlg);
 	void ApplyChoice();
 };
 

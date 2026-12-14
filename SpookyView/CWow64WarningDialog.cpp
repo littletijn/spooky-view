@@ -19,6 +19,9 @@ INT_PTR CALLBACK CWow64WarningDialog::DlgProc(HWND hDlg, UINT message, WPARAM wP
 {
 	switch (message)
 	{
+	case WM_INITDIALOG:
+		SetupWindow(hDlg);
+		return TRUE;
 	case WM_COMMAND:
 		switch (LOWORD(wParam)) {
 		case IDCLOSE:
@@ -28,6 +31,12 @@ INT_PTR CALLBACK CWow64WarningDialog::DlgProc(HWND hDlg, UINT message, WPARAM wP
 		}
 	}
 	return FALSE;
+}
+
+void CWow64WarningDialog::SetupWindow(HWND hDlg)
+{
+	HICON questionIcon = LoadIcon(NULL, IDI_WARNING);
+	SendDlgItemMessage(hDlg, IDC_WARNING_ICON, STM_SETICON, (WPARAM)questionIcon, 0);
 }
 
 void CWow64WarningDialog::ApplyChoice()
