@@ -7,7 +7,6 @@
 #include "CIntroDialog.h"
 #include "CSetupDialog.h"
 #include "CSettingsDialog.h"
-#include "CWow64WarningDialog.h"
 #include <memory>
 #include "CUpdateAvailableDialog.h"
 class CMainWindow: public CWindow
@@ -22,6 +21,7 @@ public:
 	BOOL RemoveHotKeys();
 	void CheckIsFirstRun();
 	void CheckIsRunningOnWow64();
+	BOOL CheckIsRunningOnARM64();
 private:
 	void OpenContextMenu();
 	void OpenSetupDialog();

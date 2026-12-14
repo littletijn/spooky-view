@@ -159,7 +159,7 @@
     <ClInclude Include="CIntroDialog.h">
       <Filter>Header Files\Classes\Windows</Filter>
     </ClInclude>
-    <ClInclude Include="CWow64WarningDialog.h">
+    <ClInclude Include="CIncorrectVersionWarningDialog.h">
       <Filter>Header Files\Classes\Windows</Filter>
     </ClInclude>
   </ItemGroup>
@@ -242,7 +242,7 @@
     <ClCompile Include="CIntroDialog.cpp">
       <Filter>Source Files\Classes\Windows</Filter>
     </ClCompile>
-    <ClCompile Include="CWow64WarningDialog.cpp">
+    <ClCompile Include="CIncorrectVersionWarningDialog.cpp">
       <Filter>Source Files\Classes\Windows</Filter>
     </ClCompile>
   </ItemGroup>

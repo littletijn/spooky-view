@@ -1,12 +1,12 @@
-#ifndef CWOW64_WARNING_DIALOG_H
-#define CWOW64_WARNING_DIALOG_H
+#ifndef CINCORRECT_VERSION_WARNING_DIALOG_H
+#define CINCORRECT_VERSION_WARNING_DIALOG_H
 
 #include "CModelessDialog.h"
 
-class CWow64WarningDialog: public CModelessDialog
+class CIncorrectVersionWarningDialog: public CModelessDialog
 {
 public:
-	CWow64WarningDialog(HINSTANCE hInstance, HWND hParent);
+	CIncorrectVersionWarningDialog(HINSTANCE hInstance, HWND hParent);
 	INT_PTR CALLBACK DlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 protected:
 	BOOL SetupDialog();

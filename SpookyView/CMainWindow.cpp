@@ -9,7 +9,7 @@
 #include "UpdateResponse.h"
 #include "ISettingsManager.h"
 #include "WindowsEnum.h"
-#include "CWow64WarningDialog.h"
+#include "CIncorrectVersionWarningDialog.h"
 #ifdef UNICODE
 #include "UnicodeConversion.h"
 #endif //UNICODE
@@ -335,9 +335,30 @@ void CMainWindow::CheckIsRunningOnWow64()
 			// The function did return a value without error
 			if (isWow64)
 			{
-				cWow64WarningDialog = std::make_unique<CWow64WarningDialog>(this->hInstance, this->hWnd);
-				cWow64WarningDialog->InitInstance();
+				cIncorrectVersionWarningDialog = std::make_unique<CIncorrectVersionWarningDialog>(this->hInstance, this->hWnd);
+				cIncorrectVersionWarningDialog->InitInstance();
 			}
 		}
 	}
+}
+
+BOOL CMainWindow::CheckIsRunningOnARM64()
+{
+	USHORT processMachine = 0;
+	USHORT nativeMachine = 0;
+
+	if (isWow64Process2)
+	{
+		if (isWow64Process2(GetCurrentProcess(), &processMachine, &nativeMachine))
+		{
+			// Check if running on ARM64
+			if (nativeMachine == 0xAA64) // ARM64 Little-Endian
+			{
+				cIncorrectVersionWarningDialog = std::make_unique<CIncorrectVersionWarningDialog>(this->hInstance, this->hWnd);
+				cIncorrectVersionWarningDialog->InitInstance();
+				return TRUE;
+			}
+		}
+	}
+	return FALSE;
 }

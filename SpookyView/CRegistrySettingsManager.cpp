@@ -471,18 +471,18 @@ void CRegistrySettingsManager::SetRestoreOnPause(BOOL state)
 	SaveValue(_T("Software\\Spooky View"), _T("Restore on pause"), REG_BINARY, &stateByte);
 }
 
-int CRegistrySettingsManager::GetSkipWow64Check()
+int CRegistrySettingsManager::GetSkipIncorrectVersionCheck()
 {
 	BYTE keyData[1];
-	if (ReadValue(_T("Software\\Spooky View"), _T("Skip WOW64 check"), REG_BINARY, keyData, sizeof(keyData)))
+	if (ReadValue(_T("Software\\Spooky View"), _T("Skip incorrect version check"), REG_BINARY, keyData, sizeof(keyData)))
 	{
 		return keyData[0];
 	}
 	return -1;
 }
 
-void CRegistrySettingsManager::SetSkipWow64Check(BOOL state)
+void CRegistrySettingsManager::SetSkipIncorrectVersionCheck(BOOL state)
 {
 	BYTE stateByte = state ? '\x1' : '\x0';
-	SaveValue(_T("Software\\Spooky View"), _T("Skip WOW64 check"), REG_BINARY, &stateByte);
+	SaveValue(_T("Software\\Spooky View"), _T("kip incorrect version check"), REG_BINARY, &stateByte);
 }

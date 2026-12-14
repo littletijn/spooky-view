@@ -234,13 +234,13 @@ BEGIN
     DEFPUSHBUTTON   "Close",IDCLOSE,150,234,50,14
 END
 
-IDD_WOW64_WARNING DIALOGEX 0, 0, 249, 62
+IDD_INVALID_VERSION_WARNING DIALOGEX 0, 0, 249, 62
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Incorrect version of Spooky View"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
     DEFPUSHBUTTON   "Close",IDCLOSE,192,41,50,14
-    LTEXT           "A incorrect version of Spooky View is detected. Use the 64-bit version that correspond with the processor type of this computer for the best performance.",IDC_STATIC,7,7,235,30
+    LTEXT           "A incorrect version of Spooky View is detected. Use the 64-bit version that correspond with the processor type of this computer for the best performance.",IDC_STATIC,41,7,201,30
     CONTROL         "Do not show this window again",IDC_SKIP_WOW64_CHECK,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,45,111,10
     ICON            "", IDC_WARNING_ICON, 7, 7, 20, 20, SS_REALSIZEIMAGE
@@ -335,7 +335,7 @@ BEGIN
         BOTTOMMARGIN, 248
     END
 
-    IDD_WOW64_WARNING, DIALOG
+    IDD_INVALID_VERSION_WARNING, DIALOG
     BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 242
@@ -550,7 +550,7 @@ BEGIN
     DEFPUSHBUTTON   "Sluiten",IDCLOSE,150,234,50,14
 END
 
-IDD_WOW64_WARNING DIALOGEX 0, 0, 249, 62
+IDD_INVALID_VERSION_WARNING DIALOGEX 0, 0, 249, 62
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Incorrecte versie van Spooky View"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
@@ -651,7 +651,7 @@ BEGIN
         BOTTOMMARGIN, 248
     END
 
-    IDD_WOW64_WARNING, DIALOG
+    IDD_INVALID_VERSION_WARNING, DIALOG
     BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 242

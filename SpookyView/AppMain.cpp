@@ -83,10 +83,25 @@ int AppMain::Run()
 		CreateUpdateCheckerThread();
 	}
 #endif
-#if !defined(STORE) && defined(_M_IX86)
-	if (settingsManager->GetSkipWow64Check() != 1)
+
+#ifndef STORE
+	//Compiled as non Microsoft Store version
+	if (settingsManager->GetSkipIncorrectVersionCheck() != 1)
 	{
-		mainWindow->CheckIsRunningOnWow64();
+		auto skipCheck = FALSE;
+#ifndef _M_ARM64
+		//Compiled as non ARM64 version
+		//Show a warning message when this app is running on ARM64 hardware when version is the non ARM64 version
+		skipCheck = mainWindow->CheckIsRunningOnARM64();
+#endif
+#ifdef _M_IX86
+		//Compiled as x86 version
+		//Show a warning message when this app is running on WOW64 (32-bits version on 64-bits OS)
+		if (!skipCheck)
+		{
+			mainWindow->CheckIsRunningOnWow64();
+		}
+#endif
 	}
 #endif
 	// Main message loop:
@@ -117,6 +132,7 @@ void AppMain::LoadFunctionAdresses()
 {
 	isImmersive = (PGNSI)GetProcAddress(GetModuleHandle(_T("user32.dll")), "IsImmersiveProcess");
 	isWow64Process = (LPFN_ISWOW64PROCESS)GetProcAddress(GetModuleHandle(_T("kernel32")), "IsWow64Process");
+	isWow64Process2 = (LPFN_ISWOW64PROCESS2)GetProcAddress(GetModuleHandle(_T("kernel32")), "IsWow64Process2");
 }
 
 void AppMain::SendAlreadyRunningNotify()

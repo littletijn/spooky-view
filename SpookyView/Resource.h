@@ -30,7 +30,7 @@
 #define IDS_ERROR_CANNOT_CREATE_NOTIFICATION_AREA_ICON 129
 #define IDS_ERROR_CANNOT_CREATE_REGISTRY_KEY 130
 #define IDB_NOTIFYICON                  131
-#define IDD_WOW64_WARNING               132
+#define IDD_INVALID_VERSION_WARNING     132
 #define ID_DOWNLOAD                     1000
 #define IDC_SKIP_VERSION                1001
 #define ID_CLOSE                        1002
