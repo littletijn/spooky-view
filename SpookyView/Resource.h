@@ -63,6 +63,7 @@
 #define IDC_CHECKBOX_RESTORE_ON_PAUSE   1029
 #define IDC_SKIP_WOW64_CHECK            1030
 #define IDC_WARNING_ICON                1031
+#define IDC_CORRECT_VERSION_TYPE        1032
 #define IDC_LIST_ADD_APPS               40000
 #define IDC_LIST_ADD_WINDOWS            40000
 #define IDC_LIST_APPS                   40000
@@ -100,7 +101,7 @@
 #define _APS_NO_MFC                     1
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         40020
-#define _APS_NEXT_CONTROL_VALUE         1032
+#define _APS_NEXT_CONTROL_VALUE         1033
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

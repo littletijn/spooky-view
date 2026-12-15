@@ -37,10 +37,23 @@ void CIncorrectVersionWarningDialog::SetupWindow(HWND hDlg)
 {
 	HICON questionIcon = LoadIcon(NULL, IDI_WARNING);
 	SendDlgItemMessage(hDlg, IDC_WARNING_ICON, STM_SETICON, (WPARAM)questionIcon, 0);
+	switch (correctType)
+	{
+	case VersionTypes::x64:
+		SetDlgItemText(this->hWnd, IDC_CORRECT_VERSION_TYPE, _T("x64"));
+		break;
+	case VersionTypes::ARM64:
+		SetDlgItemText(this->hWnd, IDC_CORRECT_VERSION_TYPE, _T("ARM64"));
+		break;
+	}
 }
 
 void CIncorrectVersionWarningDialog::ApplyChoice()
 {
 	HWND skipIncorrectVersionCheckbox = GetDlgItem(hWnd, IDC_SKIP_WOW64_CHECK);
-	settingsManager->SetSkipIncorrectVersionCheck(Button_GetCheck(skipIncorrectVersionCheckbox));
+	auto isChecked = Button_GetCheck(skipIncorrectVersionCheckbox);
+	if (isChecked)
+	{
+		settingsManager->SetSkipIncorrectVersionCheck(isChecked);
+	}
 }

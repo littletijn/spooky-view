@@ -84,16 +84,13 @@ int AppMain::Run()
 	}
 #endif
 
-#ifndef STORE
-	//Compiled as non Microsoft Store version
+#if !defined(STORE) && !defined(_M_ARM64)
+	//Compiled as non Microsoft Store and non ARM64 version
 	if (settingsManager->GetSkipIncorrectVersionCheck() != 1)
 	{
 		auto skipCheck = FALSE;
-#ifndef _M_ARM64
-		//Compiled as non ARM64 version
 		//Show a warning message when this app is running on ARM64 hardware when version is the non ARM64 version
 		skipCheck = mainWindow->CheckIsRunningOnARM64();
-#endif
 #ifdef _M_IX86
 		//Compiled as x86 version
 		//Show a warning message when this app is running on WOW64 (32-bits version on 64-bits OS)

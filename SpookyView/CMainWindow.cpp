@@ -336,6 +336,7 @@ void CMainWindow::CheckIsRunningOnWow64()
 			if (isWow64)
 			{
 				cIncorrectVersionWarningDialog = std::make_unique<CIncorrectVersionWarningDialog>(this->hInstance, this->hWnd);
+				cIncorrectVersionWarningDialog->correctType = VersionTypes::x64;
 				cIncorrectVersionWarningDialog->InitInstance();
 			}
 		}
@@ -355,6 +356,7 @@ BOOL CMainWindow::CheckIsRunningOnARM64()
 			if (nativeMachine == 0xAA64) // ARM64 Little-Endian
 			{
 				cIncorrectVersionWarningDialog = std::make_unique<CIncorrectVersionWarningDialog>(this->hInstance, this->hWnd);
+				cIncorrectVersionWarningDialog->correctType = VersionTypes::ARM64;
 				cIncorrectVersionWarningDialog->InitInstance();
 				return TRUE;
 			}
