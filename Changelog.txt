@@ -168,6 +168,7 @@ and for preparation of the GUI.
 --- New features ---
 - Request: Added option to disable automatic save of changes done with hotkeys
 - Request: Added option to restore windows to previous state when pausing the app
+- App is signed with new certificate
 
 1.1.2 (Wow, even more checks release)
 --- New feature ---
