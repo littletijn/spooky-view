@@ -84,7 +84,7 @@ int AppMain::Run()
 	}
 #endif
 
-#if !defined(STORE) && !defined(_M_ARM64)
+#if !defined(PACKAGING_STORE) && !defined(_M_ARM64)
 	//Compiled as non Microsoft Store and non ARM64 version
 	if (settingsManager->GetSkipIncorrectVersionCheck() != 1)
 	{
