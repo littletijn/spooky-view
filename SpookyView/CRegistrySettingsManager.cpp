@@ -484,5 +484,5 @@ int CRegistrySettingsManager::GetSkipIncorrectVersionCheck()
 void CRegistrySettingsManager::SetSkipIncorrectVersionCheck(BOOL state)
 {
 	BYTE stateByte = state ? '\x1' : '\x0';
-	SaveValue(_T("Software\\Spooky View"), _T("kip incorrect version check"), REG_BINARY, &stateByte);
+	SaveValue(_T("Software\\Spooky View"), _T("Skip incorrect version check"), REG_BINARY, &stateByte);
 }
