@@ -50,7 +50,7 @@ void CIncorrectVersionWarningDialog::SetupWindow(HWND hDlg)
 
 void CIncorrectVersionWarningDialog::ApplyChoice()
 {
-	HWND skipIncorrectVersionCheckbox = GetDlgItem(hWnd, IDC_SKIP_WOW64_CHECK);
+	HWND skipIncorrectVersionCheckbox = GetDlgItem(hWnd, IDC_SKIP_INCORRECT_VERSION_CHECK);
 	auto isChecked = Button_GetCheck(skipIncorrectVersionCheckbox);
 	if (isChecked)
 	{

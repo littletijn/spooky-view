@@ -241,7 +241,7 @@ FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
     DEFPUSHBUTTON   "Close",IDCLOSE,192,62,50,14
     LTEXT           "A incorrect version of Spooky View for this computer is detected. Use the 64-bit version that correspond with the processor type of this computer for the best performance.\n\nRecommended version:",IDC_STATIC,41,7,201,40
-    CONTROL         "Do not show this window again",IDC_SKIP_WOW64_CHECK,
+    CONTROL         "Do not show this window again",IDC_SKIP_INCORRECT_VERSION_CHECK,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,66,123,10
     ICON            "",IDC_WARNING_ICON,7,7,20,20,SS_REALSIZEIMAGE
     LTEXT           "Unknown",IDC_CORRECT_VERSION_TYPE,41,49,34,8
@@ -558,7 +558,7 @@ FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
     DEFPUSHBUTTON   "Sluiten",IDCLOSE,192,73,50,14
     LTEXT           "Een incorrecte versie van Spooky View voor deze computer is gedetecteerd. Gebruik de 64-bits versie die overeenkomt met het type processor van deze computer voor de beste prestaties.\n\nAanbevolen versie:",IDC_STATIC,41,7,201,53
-    CONTROL         "Toon dit venster niet opnieuw",IDC_SKIP_WOW64_CHECK,
+    CONTROL         "Toon dit venster niet opnieuw",IDC_SKIP_INCORRECT_VERSION_CHECK,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,77,111,10
     ICON            "",IDC_WARNING_ICON,7,7,20,20,SS_REALSIZEIMAGE
     LTEXT           "Onbekend",IDC_CORRECT_VERSION_TYPE,41,57,34,8
