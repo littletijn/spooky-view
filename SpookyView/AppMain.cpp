@@ -83,6 +83,24 @@ int AppMain::Run()
 		CreateUpdateCheckerThread();
 	}
 #endif
+
+#if !defined(STORE) && !defined(_M_ARM64)
+	//Compiled as non Microsoft Store and non ARM64 version
+	if (settingsManager->GetSkipIncorrectVersionCheck() != 1)
+	{
+		auto skipCheck = FALSE;
+		//Show a warning message when this app is running on ARM64 hardware when version is the non ARM64 version
+		skipCheck = mainWindow->CheckIsRunningOnARM64();
+#ifdef _M_IX86
+		//Compiled as x86 version
+		//Show a warning message when this app is running on WOW64 (32-bits version on 64-bits OS)
+		if (!skipCheck)
+		{
+			mainWindow->CheckIsRunningOnWow64();
+		}
+#endif
+	}
+#endif
 	// Main message loop:
 	while (GetMessage(&msg, NULL, 0, 0))
 	{
@@ -110,6 +128,8 @@ Load addresses of function that do not exist on certain version of Windows
 void AppMain::LoadFunctionAdresses()
 {
 	isImmersive = (PGNSI)GetProcAddress(GetModuleHandle(_T("user32.dll")), "IsImmersiveProcess");
+	isWow64Process = (LPFN_ISWOW64PROCESS)GetProcAddress(GetModuleHandle(_T("kernel32")), "IsWow64Process");
+	isWow64Process2 = (LPFN_ISWOW64PROCESS2)GetProcAddress(GetModuleHandle(_T("kernel32")), "IsWow64Process2");
 }
 
 void AppMain::SendAlreadyRunningNotify()

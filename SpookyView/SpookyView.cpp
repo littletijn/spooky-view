@@ -7,6 +7,7 @@
 #include "ISettingsManager.h"
 #include "UpdateResponse.h"
 #include "WindowsEnum.h"
+#include "CIncorrectVersionWarningDialog.h"
 
 // Global Variables:
 HINSTANCE hInst; // current instance
@@ -14,11 +15,14 @@ HWND mainHwnd; // Main window hwnd
 HWND hWndDialogCurrent = NULL; // Current active dialog hwnd
 HICON spookyIcon;
 PGNSI isImmersive;
+LPFN_ISWOW64PROCESS isWow64Process;
+LPFN_ISWOW64PROCESS2 isWow64Process2;
 std::unique_ptr<CMainWindow> mainWindow;
 std::unique_ptr<CSettingsDialog> cSettingsDialog;
 std::unique_ptr<CSetupDialog> cSetupDialog;
 std::unique_ptr<CIntroDialog> cIntroDialog;
 std::unique_ptr<ISettingsManager> settingsManager;
+std::unique_ptr<CIncorrectVersionWarningDialog> cIncorrectVersionWarningDialog;
 UpdateResponse updateResponse;
 WindowsEnum windowsEnum;
 bool isWindows8;

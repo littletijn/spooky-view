@@ -30,6 +30,7 @@
 #define IDS_ERROR_CANNOT_CREATE_NOTIFICATION_AREA_ICON 129
 #define IDS_ERROR_CANNOT_CREATE_REGISTRY_KEY 130
 #define IDB_NOTIFYICON                  131
+#define IDD_INVALID_VERSION_WARNING     132
 #define ID_DOWNLOAD                     1000
 #define IDC_SKIP_VERSION                1001
 #define ID_CLOSE                        1002
@@ -60,6 +61,9 @@
 #define IDC_STATIC_VARIANT              1027
 #define IDC_CHECKBOX_DISABLE_HOTKEY_AUTOSAVE 1028
 #define IDC_CHECKBOX_RESTORE_ON_PAUSE   1029
+#define IDC_SKIP_INCORRECT_VERSION_CHECK            1030
+#define IDC_WARNING_ICON                1031
+#define IDC_CORRECT_VERSION_TYPE        1032
 #define IDC_LIST_ADD_APPS               40000
 #define IDC_LIST_ADD_WINDOWS            40000
 #define IDC_LIST_APPS                   40000
@@ -95,9 +99,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
-#define _APS_NEXT_RESOURCE_VALUE        132
+#define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         40020
-#define _APS_NEXT_CONTROL_VALUE         1030
+#define _APS_NEXT_CONTROL_VALUE         1033
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

@@ -165,7 +165,13 @@ and for preparation of the GUI.
 - Closing the app will restore more windows correctly
 
 1.1.1 (Control panel release)
--- New features --
+--- New features ---
 - Request: Added option to disable automatic save of changes done with hotkeys
 - Request: Added option to restore windows to previous state when pausing the app
 - App is signed with new certificate
+
+1.1.2 (Wow, even more checks release)
+--- New feature ---
+- Added a check if running on 64-bits OS with 32-bits version or non-ARM64 version on ARM64 hardware
+--- Fix ---
+- Restore more type of windows correctly

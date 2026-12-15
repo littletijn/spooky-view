@@ -20,6 +20,8 @@ public:
 	BOOL InitHotKeys();
 	BOOL RemoveHotKeys();
 	void CheckIsFirstRun();
+	void CheckIsRunningOnWow64();
+	BOOL CheckIsRunningOnARM64();
 private:
 	void OpenContextMenu();
 	void OpenSetupDialog();

@@ -9,6 +9,7 @@
 #include "UpdateResponse.h"
 #include "ISettingsManager.h"
 #include "WindowsEnum.h"
+#include "CIncorrectVersionWarningDialog.h"
 #ifdef UNICODE
 #include "UnicodeConversion.h"
 #endif //UNICODE
@@ -322,4 +323,44 @@ void CMainWindow::CheckIsFirstRun()
 		cIntroDialog = std::make_unique<CIntroDialog>(this->hInstance, this->hWnd);
 		cIntroDialog->InitInstance();
 	}
+}
+
+void CMainWindow::CheckIsRunningOnWow64()
+{
+	BOOL isWow64 = FALSE;
+	if (isWow64Process)
+	{
+		if (isWow64Process(GetCurrentProcess(), &isWow64))
+		{
+			// The function did return a value without error
+			if (isWow64)
+			{
+				cIncorrectVersionWarningDialog = std::make_unique<CIncorrectVersionWarningDialog>(this->hInstance, this->hWnd);
+				cIncorrectVersionWarningDialog->correctType = VersionTypes::x64;
+				cIncorrectVersionWarningDialog->InitInstance();
+			}
+		}
+	}
+}
+
+BOOL CMainWindow::CheckIsRunningOnARM64()
+{
+	USHORT processMachine = 0;
+	USHORT nativeMachine = 0;
+
+	if (isWow64Process2)
+	{
+		if (isWow64Process2(GetCurrentProcess(), &processMachine, &nativeMachine))
+		{
+			// Check if running on ARM64
+			if (nativeMachine == 0xAA64) // ARM64 Little-Endian
+			{
+				cIncorrectVersionWarningDialog = std::make_unique<CIncorrectVersionWarningDialog>(this->hInstance, this->hWnd);
+				cIncorrectVersionWarningDialog->correctType = VersionTypes::ARM64;
+				cIncorrectVersionWarningDialog->InitInstance();
+				return TRUE;
+			}
+		}
+	}
+	return FALSE;
 }
