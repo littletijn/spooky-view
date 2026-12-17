@@ -28,7 +28,6 @@ When downloading from Github, make sure to choose the correct version.
 
 ## Known issues
 - WPF (Windows Presentation Foundation) apps cannot be set transparent.
-- When stopping Spooky View, some apps will not return opaque. Restart the affected apps to revert them.
 - Only when Spooky View is run as administrator will it be able to make high privileges app transparent, like Windows Task Mananger.
 
 ## FAQ
