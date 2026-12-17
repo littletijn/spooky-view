@@ -22,9 +22,11 @@ https://github.com/littletijn/spooky-view/releases
 
 When downloading from Github, make sure to choose the correct version.
 
-- For 64-bits Windows, download the x64 version to make sure that x64 based apps can also be set transparent.
-- For 32-bits Windows, download the x86 version. Use this version only on 32-bits computers. 
-- For Windows 10 or 11 Arm-based PCs, download the ARM64 version for the best performance. 
+- For 64-bits Windows, download the x64 version to make sure that x64 based apps names are shown correctly.
+- For Windows 10 or 11 Arm-based PCs, download the ARM64 version for the best performance.
+- For 32-bits Windows, download the x86 version. Use this version only on 32-bits versions of Windows.
+
+With version 1.1.2 or newer of Spooky View, when a incorrect version is run (like the 32-bits version on 64-bits Windows), the app will show a warning about this with the recommended type shown as well.
 
 ## Known issues
 - WPF (Windows Presentation Foundation) apps cannot be set transparent.
@@ -54,7 +56,7 @@ When the app is installed from the Microsoft Store, MSIX or MSI:
 - Right click on the app.
 - Click on the "Run as administrator" option.
 
-When the portable app is downloaded and extracted:
+When the portable app is downloaded:
 - Find the executable of the app (SpookyView_version_Portable.exe).
 - Right click on the icon of the executable.
 - Click on the "Run as administrator" option.
